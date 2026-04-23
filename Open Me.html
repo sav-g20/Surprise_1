@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lucas 💚</title>
+
+<style>
+*{
+   margin:0;
+   padding:0;
+   box-sizing:border-box;
+   font-family: Arial, sans-serif;
+}
+
+body{
+   display:flex;
+   justify-content:center;
+   align-items:center;
+   min-height:100vh;
+
+   /* ✅ BACKGROUND IMAGE */
+   background:url('background.jpg') center/cover no-repeat;
+
+   overflow:hidden;
+}
+
+/* ENVELOPE */
+.envelope{
+   position:relative;
+   width:320px;
+   height:220px;
+   background:#b9f5b0;
+   border-radius:8px;
+   box-shadow:0 10px 20px rgba(0,0,0,0.15);
+   overflow:hidden;
+}
+
+.flap{
+   position:absolute;
+   top:0;
+   width:100%;
+   height:110px;
+   background:#a2e89a;
+   clip-path:polygon(0 0, 100% 0, 50% 100%);
+   transform-origin:top;
+   transition:1s;
+   z-index:3;
+}
+
+/* NAME LOWERED */
+.frontText{
+   position:absolute;
+   width:100%;
+   text-align:center;
+   top:180px;
+   font-size:22px;
+   font-weight:bold;
+   color:#ffffff;
+}
+
+/* BUTTON */
+.openBtn{
+   position:absolute;
+   left:50%;
+   top:120px;
+   transform:translateX(-50%);
+   padding:10px 22px;
+   border:none;
+   border-radius:20px;
+   background:white;
+   color:#55aa55;
+   font-weight:bold;
+   font-size:18px;
+   cursor:pointer;
+}
+
+/* QUESTION SCREEN */
+#questionScreen{
+   display:none;
+   width:100%;
+   height:100vh;
+
+   /* ✅ SAME BACKGROUND */
+   background:url('SAV.jpeg') center/cover no-repeat;
+
+   justify-content:center;
+   align-items:center;
+   text-align:center;
+}
+
+/* TEXT ON IMAGE */
+.questionBox{
+   background:rgba(0,0,0,0.5);
+   padding:30px;
+   border-radius:20px;
+   color:white;
+}
+
+.choiceBtn{
+   padding:12px 28px;
+   margin:10px;
+   border:none;
+   border-radius:25px;
+   font-size:18px;
+   cursor:pointer;
+}
+
+.yes{
+   background:#8be28b;
+   color:white;
+}
+
+.no{
+   background:#ff8b8b;
+   color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE -->
+<div id="envelopeScreen">
+<div class="envelope">
+<div class="flap" id="flap"></div>
+<button class="openBtn" onclick="openEnvelope()">Open 💌</button>
+<div class="frontText">Lucas 💚</div>
+</div>
+</div>
+
+<!-- QUESTION -->
+<div id="questionScreen">
+<div class="questionBox">
+<h2>Lucas,<br>will you go to the matric dance with me :)?</h2>
+
+<button class="choiceBtn yes" onclick="goYes()">Yes</button>
+<button class="choiceBtn no" onclick="goNo()">No</button>
+</div>
+</div>
+
+<script>
+function openEnvelope(){
+   document.getElementById("flap").style.transform = "rotateX(180deg)";
+
+   setTimeout(()=>{
+       document.getElementById("envelopeScreen").style.display="none";
+       document.getElementById("questionScreen").style.display="flex";
+   },900);
+}
+
+function goYes(){
+   window.location.href = "yes.html";
+}
+
+function goNo(){
+   window.location.href = "no_2.html";
+}
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Success</title>
+
+<style>
+body{
+   margin:0;
+   height:100vh;
+   display:flex;
+   justify-content:center;
+   align-items:center;
+   overflow:hidden;
+   text-align:center;
+
+   /* ✅ ADD YOUR BACKGROUND IMAGE HERE */
+   background:url('SAV2.jpeg') center/cover no-repeat;
+}
+
+/* TEXT NOW PINK */
+h1{
+   font-size:40px;
+   color:#ff69b4; /* 💖 pink */
+   text-shadow: 0 0 10px rgba(0,0,0,0.5); /* makes it readable */
+}
+
+/* EMOJIS */
+.emoji{
+   position:absolute;
+   font-size:30px;
+   animation:fall linear infinite;
+}
+
+@keyframes fall{
+   from{transform:translateY(-50px);}
+   to{transform:translateY(100vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎉 I am the happiest girl in the world! 🎉</h1>
+
+<script>
+for(let i=0;i<40;i++){
+   let e=document.createElement("div");
+   e.classList.add("emoji");
+   e.innerHTML="🎉";
+   e.style.left=Math.random()*100+"vw";
+   e.style.animationDuration=(Math.random()*3+2)+"s";
+   document.body.appendChild(e);
+}
+</script>
+
+</body>
+</html>

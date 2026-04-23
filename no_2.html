@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wait 😭</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+
+    background:url('SAV.jpeg') center/cover no-repeat;
+    color:white;
+}
+
+.backBtn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:28px;
+    background:rgba(0,0,0,0.5);
+    border:none;
+    color:white;
+    border-radius:50%;
+    width:45px;
+    height:45px;
+    cursor:pointer;
+}
+
+.message{
+    text-align:center;
+    background:rgba(0,0,0,0.5);
+    padding:30px;
+    border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="backBtn" onclick="goBack()">←</button>
+
+<div class="message">
+    <h2>Are you sure? 🥺</h2>
+    <p>I think you meant to press yes...:)</p>
+</div>
+
+<script>
+function goBack(){
+    window.history.back(); /* ✅ FIXED */
+}
+</script>
+
+</body>
+</html>
